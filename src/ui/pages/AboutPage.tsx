@@ -29,7 +29,7 @@ const SHORTCUTS: [string, string][] = [
   ['M', 'Inspect or Measure'],
   ['R', 'Reset the camera'],
   ['F', 'Full screen'],
-  ['Esc', 'Clear selection'],
+  ['Esc', 'Clear the picked point'],
   ['Arrow keys', 'Switch panel tab'],
 ]
 

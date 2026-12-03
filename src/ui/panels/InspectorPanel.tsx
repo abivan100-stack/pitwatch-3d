@@ -249,14 +249,15 @@ function Measurement() {
               </p>
             )}
           </div>
+          {/* Only with figures on screen: with one end unreadable there is nothing to quote a ± for. */}
+          <p className="mt-2 text-[11.5px] leading-4 text-ink-faint">
+            Measured on the current survey, treating endpoint errors as independent. Horizontal
+            distance uses ±{n(horizontal, 2)} m per endpoint. Elevation change combines two vertical
+            readings of ±{n(sigma, 2)} m each to give ±{n(dzSigma, 2)} m. Slope distance and grade
+            combine horizontal and vertical uncertainty.
+          </p>
         </>
       )}
-      <p className="mt-2 text-[11.5px] leading-4 text-ink-faint">
-        Measured on the current survey, treating endpoint errors as independent. Horizontal distance
-        uses ±{n(horizontal, 2)} m per endpoint. Elevation change combines two vertical readings of
-        ±{n(sigma, 2)} m each to give ±{n(dzSigma, 2)} m. Slope distance and grade combine
-        horizontal and vertical uncertainty.
-      </p>
       <button
         type="button"
         className="btn mt-1 text-[12.5px] text-accent underline"

@@ -136,7 +136,7 @@ describe('elevationContoursToSvgPaths', () => {
     expect(first[0]!.d).not.toContain('NaN')
   })
 
-  it('handles the current 513 by 513 survey grid at 4 m spacing', () => {
+  it('handles a 513 by 513 survey grid at 4 m spacing', () => {
     const size = 513
     const elevations = new Float32Array(size * size)
     for (let row = 0; row < size; row++) {

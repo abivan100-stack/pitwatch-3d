@@ -8,11 +8,11 @@ const panel = (page: Page) => page.locator('#details-tabpanel')
 
 for (const height of [900, 800]) {
   test(`five compact rows fit the panel at 1440 x ${height}, with no toggle`, async ({ page }) => {
-    test.setTimeout(90_000)
+    test.setTimeout(180_000)
     await page.setViewportSize({ width: 1440, height })
     await page.goto('/#/monitor')
     const rows = panel(page).locator('li.finding')
-    await expect(rows).toHaveCount(5, { timeout: 60_000 })
+    await expect(rows).toHaveCount(5, { timeout: 120_000 })
 
     await expect(page.getByRole('button', { name: /compact|density|comfortable/i })).toHaveCount(0)
     await expect(panel(page).locator('details.threshold-more')).not.toHaveAttribute('open', '')

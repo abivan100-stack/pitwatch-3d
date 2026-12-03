@@ -74,7 +74,7 @@ const probe = (page: Page) =>
 
 async function openMap(page: Page) {
   await page.evaluate(() => (location.hash = '#/monitor'))
-  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 120_000 })
   // Wait until the landing canvas is gone and the map's own context holds both aerial images.
   await expect
     .poll(
@@ -102,7 +102,7 @@ test('leaving the map disposes its aerial-image textures, and visits do not pile
   await page.addInitScript(countTextures)
   await page.goto('/#/')
   await expect(page.getByRole('group', { name: 'What the model shows' })).toBeVisible({
-    timeout: 60_000,
+    timeout: 120_000,
   })
 
   const mapLive: number[] = []

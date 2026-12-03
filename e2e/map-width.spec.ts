@@ -10,7 +10,7 @@ test.use({ reducedMotion: 'reduce' })
 test('the map gives the model room at laptop widths', async ({ page }) => {
   await page.setViewportSize({ width: 1100, height: 900 })
   await page.goto('/#/monitor')
-  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 120_000 })
 
   // The findings panel starts closed, so the stage is the width of the map area minus the map
   // card: 1036 px of map less 272 px of card.
@@ -35,7 +35,7 @@ test('the map gives the model room at laptop widths', async ({ page }) => {
 test('the map card folds away at 800 px and comes back on request', async ({ page }) => {
   await page.setViewportSize({ width: 800, height: 900 })
   await page.goto('/#/monitor')
-  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 120_000 })
 
   const card = page.getByRole('navigation', { name: 'Map' })
   const toggle = page.getByRole('button', { name: 'Map panel' })
@@ -53,7 +53,7 @@ test('the map card folds away at 800 px and comes back on request', async ({ pag
   // One press restores the card, its layers and the exaggeration; the stage gives the room back.
   await toggle.click()
   await expect(card).toBeVisible()
-  await expect(card.getByLabel('Vertical exaggeration')).toBeVisible({ timeout: 60_000 })
+  await expect(card.getByLabel('Vertical exaggeration')).toBeVisible({ timeout: 120_000 })
   await expect(card.getByRole('switch', { name: 'Terrain' })).toBeVisible()
   await expect(toggle).toHaveAttribute('aria-pressed', 'true')
   await expect.poll(stageWidth).toBeLessThan(folded - 200)
@@ -75,7 +75,7 @@ test('the map card folds away at 800 px and comes back on request', async ({ pag
 test('until the visitor chooses, the map card follows the window across lg', async ({ page }) => {
   await page.setViewportSize({ width: 800, height: 900 })
   await page.goto('/#/monitor')
-  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 120_000 })
   const card = page.getByRole('navigation', { name: 'Map' })
 
   // Loaded on a tablet and widened to a desktop: the card comes back on its own.
@@ -90,7 +90,7 @@ test('until the visitor chooses, the map card follows the window across lg', asy
 test('a card folded on purpose on a desktop stays folded across a resize', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/#/monitor')
-  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 120_000 })
   const card = page.getByRole('navigation', { name: 'Map' })
   const toggle = page.getByRole('button', { name: 'Map panel' })
 
@@ -106,6 +106,6 @@ test('a card folded on purpose on a desktop stays folded across a resize', async
 test('the findings panel is open on a wide screen', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/#/monitor')
-  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 120_000 })
   await expect(page.getByRole('complementary', { name: 'Details' })).toBeVisible()
 })

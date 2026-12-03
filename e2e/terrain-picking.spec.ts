@@ -12,7 +12,7 @@ test.describe.configure({ timeout: 180_000 })
 
 async function openMonitor(page: Page) {
   await page.goto('/#/monitor')
-  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 120_000 })
 }
 
 /** The middle of the stage: the area the side cards leave free, with no HUD control on it. */

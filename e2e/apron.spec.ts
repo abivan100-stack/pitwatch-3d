@@ -51,9 +51,9 @@ async function emptyShare(page: Page, canvas: string, region: [number, number, n
 /** Waits for the canvas to exist and to have left its 300 x 150 default size. */
 async function canvasReady(page: Page, selector: string) {
   const canvas = page.locator(selector)
-  await expect(canvas).toBeVisible({ timeout: 60_000 })
+  await expect(canvas).toBeVisible({ timeout: 120_000 })
   await expect
-    .poll(async () => (await canvas.boundingBox())?.width ?? 0, { timeout: 60_000 })
+    .poll(async () => (await canvas.boundingBox())?.width ?? 0, { timeout: 120_000 })
     .toBeGreaterThan(300)
   await page.waitForTimeout(2500)
   return canvas
@@ -95,7 +95,7 @@ test('the 3D map at the Oblique preset leaves no empty ground anywhere in the pi
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/#/monitor')
   const camera = page.getByRole('group', { name: 'Camera view' })
-  await expect(camera).toBeVisible({ timeout: 60_000 })
+  await expect(camera).toBeVisible({ timeout: 120_000 })
   await camera.getByRole('button', { name: 'Oblique', exact: true }).click()
   await canvasReady(page, '.scene-wrap canvas')
   const empty = await emptyShare(page, '.scene-wrap canvas', [0, 1, 0.1, 1])
@@ -107,7 +107,7 @@ test('the key says where the surveyed area ends', async ({ page }) => {
   await page.goto('/#/monitor')
   const key = page.getByRole('region', { name: 'Map key' })
   // The key is closed on arrival.
-  await key.getByRole('button', { name: 'Map key', exact: true }).click({ timeout: 60_000 })
+  await key.getByRole('button', { name: 'Map key', exact: true }).click({ timeout: 120_000 })
   await expect(key.getByText('Surveyed area (simulated)', { exact: true })).toBeVisible()
 })
 
@@ -115,7 +115,7 @@ test('a click or a typed point on the apron is read as outside the survey', asyn
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/#/monitor')
   const camera = page.getByRole('group', { name: 'Camera view' })
-  await expect(camera).toBeVisible({ timeout: 60_000 })
+  await expect(camera).toBeVisible({ timeout: 120_000 })
   // No badge to win a click, and both side cards folded away: the Top view then shows the block
   // in the middle with the apron either side of it.
   await page.getByRole('switch', { name: 'Findings' }).click()

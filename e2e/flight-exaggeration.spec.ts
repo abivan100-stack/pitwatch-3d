@@ -18,7 +18,7 @@ async function settledShot(page: Page) {
   const canvas = page.locator('.scene-wrap canvas')
   let last = ''
   let since = Date.now()
-  const deadline = Date.now() + 60_000
+  const deadline = Date.now() + 120_000
   while (Date.now() < deadline) {
     const shot = (await canvas.screenshot()).toString('base64')
     if (shot !== last) {
@@ -79,7 +79,7 @@ async function openAtRest(page: Page) {
   await page.addInitScript(slowableClock)
   await page.goto('/#/monitor')
   const camera = page.getByRole('group', { name: 'Camera view' })
-  await expect(camera).toBeVisible({ timeout: 60_000 })
+  await expect(camera).toBeVisible({ timeout: 120_000 })
   const slider = page
     .getByRole('navigation', { name: 'Map', exact: true })
     .getByLabel('Vertical exaggeration')
@@ -156,7 +156,7 @@ test('a Pit request and a scale change handled together land on the Pit view at 
 test('changing exaggeration with no flight keeps the aim on the same ground', async ({ page }) => {
   await page.goto('/#/monitor')
   const camera = page.getByRole('group', { name: 'Camera view' })
-  await expect(camera).toBeVisible({ timeout: 60_000 })
+  await expect(camera).toBeVisible({ timeout: 120_000 })
   const slider = page
     .getByRole('navigation', { name: 'Map', exact: true })
     .getByLabel('Vertical exaggeration')

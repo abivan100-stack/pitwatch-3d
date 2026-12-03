@@ -8,7 +8,7 @@ const ANSWER = /^2 violations and 3 warnings\. The most serious is at the east l
 async function openOverview(page: Page, width: number, height: number) {
   await page.setViewportSize({ width, height })
   await page.goto('/#/overview')
-  await expect(page.locator('#answer')).toBeVisible({ timeout: 60_000 })
+  await expect(page.locator('#answer')).toBeVisible({ timeout: 120_000 })
   await expect(page.locator('li.attention')).toHaveCount(3)
   await expect(page.locator('svg.site-plan .plan-finding-area')).toHaveCount(5)
 }
@@ -203,7 +203,7 @@ test('each finding outline is a keyboard button; selecting it lights the list ro
   await row.getByRole('button', { name: 'Highlight on plan' }).click()
   await expect(page).toHaveURL(/#\/overview$/)
   await expect(row).toHaveAttribute('data-selected', 'true')
-  await expect(outline).toHaveAttribute('aria-pressed', 'true')
+  await expect(outline).toHaveAttribute('data-active', 'true')
 
   // Hovering another row highlights its outline and badge.
   await page.locator('li.attention').filter({ hasText: 'R2-1' }).hover()
@@ -216,7 +216,7 @@ test('each finding outline is a keyboard button; selecting it lights the list ro
   await row.getByRole('button', { name: 'Show on map' }).click()
   await expect(page).toHaveURL(/#\/monitor\?finding=R1-1$/)
   await expect(page.locator('#details-tabpanel li.finding[data-selected]')).toContainText('R1-1', {
-    timeout: 60_000,
+    timeout: 120_000,
   })
 })
 

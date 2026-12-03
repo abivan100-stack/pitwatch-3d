@@ -184,4 +184,13 @@ describe('findingTotals', () => {
     expect(t).toMatchObject({ areaM2: 175, excavatedM3: 1200, filledM3: 300 })
     expect(t.leaseShare).toBeCloseTo(175 / 1600)
   })
+
+  it('reports no share when the lease polygon is empty', () => {
+    const t = findingTotals([finding({ areaM2: 100, volumeM3: 1000 })], {
+      ...limits(),
+      leaseBoundary: [],
+    })
+    expect(t.leaseShare).toBe(0)
+    expect(Number.isFinite(t.leaseShare)).toBe(true)
+  })
 })

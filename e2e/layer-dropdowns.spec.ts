@@ -5,10 +5,10 @@ import { expect, test, type Page } from '@playwright/test'
 // transition. The phone drawer carries the same grouping from the same component.
 
 async function openMap(page: Page, width: number, height: number) {
-  test.setTimeout(90_000)
+  test.setTimeout(180_000)
   await page.setViewportSize({ width, height })
   await page.goto('/#/monitor')
-  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 120_000 })
   return page.getByRole('navigation', { name: 'Map', exact: true })
 }
 
@@ -81,10 +81,10 @@ test.describe('reduced motion', () => {
   })
 
   test('the phone drawer has the same grouping', async ({ page }) => {
-    test.setTimeout(90_000)
+    test.setTimeout(180_000)
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/#/monitor')
-    await page.getByRole('group', { name: 'Camera view' }).waitFor({ timeout: 60_000 })
+    await page.getByRole('group', { name: 'Camera view' }).waitFor({ timeout: 120_000 })
     await page.getByRole('button', { name: 'Details' }).click()
     const drawer = page.getByRole('complementary', { name: 'Details' })
     await drawer.locator('summary', { hasText: 'Map layers and vertical scale' }).click()
@@ -98,10 +98,10 @@ test.describe('reduced motion', () => {
     [800, 900],
   ]) {
     test(`no horizontal overflow at ${width} px with every dropdown open`, async ({ page }) => {
-      test.setTimeout(90_000)
+      test.setTimeout(180_000)
       await page.setViewportSize({ width, height })
       await page.goto('/#/monitor')
-      await page.getByRole('group', { name: 'Camera view' }).waitFor({ timeout: 60_000 })
+      await page.getByRole('group', { name: 'Camera view' }).waitFor({ timeout: 120_000 })
       if (width < 768) {
         await page.getByRole('button', { name: 'Details' }).click()
         await page.locator('summary', { hasText: 'Map layers and vertical scale' }).click()

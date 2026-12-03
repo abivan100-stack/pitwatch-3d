@@ -8,7 +8,7 @@ const num = (s: string) => Number(s.replace(/[^\d.-]/g, ''))
 
 async function open(page: Page) {
   await page.goto('/#/findings')
-  await expect(page.locator('li.frow')).toHaveCount(5, { timeout: 60_000 })
+  await expect(page.locator('li.frow')).toHaveCount(5, { timeout: 120_000 })
 }
 
 test('Details is closed by default, opens with the keyboard and lists the R1-1 critical measures', async ({

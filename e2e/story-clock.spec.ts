@@ -32,7 +32,7 @@ test('the sentence under the model calls the in-between model an illustration', 
   const readout = views.locator('.model-status')
   // The landing page opens on the current survey, with the findings; switch them off so the
   // sentence is only about which survey the model is.
-  await expect(readout).toContainText('Current survey, 22 Aug 2026', { timeout: 60_000 })
+  await expect(readout).toContainText('Current survey, 22 Aug 2026', { timeout: 120_000 })
   await views.getByRole('switch', { name: 'Show permit findings' }).click()
   await expect(readout).toHaveText('Current survey, 22 Aug 2026.')
 

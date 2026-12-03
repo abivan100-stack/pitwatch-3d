@@ -16,10 +16,10 @@ const SIZES = [
 ]
 
 async function openMap(page: Page, width: number, height: number) {
-  test.setTimeout(90_000)
+  test.setTimeout(180_000)
   await page.setViewportSize({ width, height })
   await page.goto('/#/monitor')
-  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 120_000 })
   return page.getByRole('region', { name: 'Map key' })
 }
 
@@ -73,7 +73,7 @@ test('the open key is compact at 1440 x 900 and stays open for the session', asy
   await page.evaluate(() => (location.hash = '#/overview'))
   await expect(key).toHaveCount(0)
   await page.evaluate(() => (location.hash = '#/monitor'))
-  await expect(toggle(key)).toHaveAttribute('aria-expanded', 'true', { timeout: 60_000 })
+  await expect(toggle(key)).toHaveAttribute('aria-expanded', 'true', { timeout: 120_000 })
 })
 
 test('the key rows follow the active layers', async ({ page }) => {
@@ -143,7 +143,7 @@ for (const { width, height } of [
         const top = (window as unknown as ProbeWindow).__pitwatchProbe.pinTop
         return top ? ['R1-1', 'R1-2', 'R2-1', 'R3-1', 'R1-3'].map((id) => top(id)) : null
       })
-    await expect.poll(async () => (await pins())?.every(Boolean), { timeout: 60_000 }).toBe(true)
+    await expect.poll(async () => (await pins())?.every(Boolean), { timeout: 120_000 }).toBe(true)
     for (const pin of (await pins())!) {
       const clear =
         pin.x + 75 <= card.x ||

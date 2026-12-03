@@ -137,5 +137,7 @@ export function findingTotals(
     if (f.ruleId === 'R3') filledM3 += f.volumeM3
     else excavatedM3 += f.volumeM3
   }
-  return { areaM2, excavatedM3, filledM3, leaseShare: areaM2 / polygonArea(limits.leaseBoundary) }
+  const leaseArea = polygonArea(limits.leaseBoundary)
+  const leaseShare = Number.isFinite(leaseArea) && leaseArea > 0 ? areaM2 / leaseArea : 0
+  return { areaM2, excavatedM3, filledM3, leaseShare }
 }

@@ -86,7 +86,7 @@ function Figures() {
       <Figure
         label="Removed outside the lease"
         value={`${n(outside)} m³`}
-        note={`Behind the boundary violations. ${band}`}
+        note="Behind the boundary violations."
         provenance="derived"
       />
       <Figure

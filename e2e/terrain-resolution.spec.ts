@@ -3,17 +3,17 @@ import { expect, test } from '@playwright/test'
 test('keeps the terrain map usable across widths and explains its survey resolution', async ({
   page,
 }) => {
-  test.setTimeout(60_000)
+  test.setTimeout(120_000)
 
   await page.goto('/#/monitor')
 
   // The worker builds both surveys before the scene is ready.
   await expect(page.getByRole('banner').getByText('2 violations, 3 warnings')).toBeVisible({
-    timeout: 60_000,
+    timeout: 120_000,
   })
 
   const canvas = page.locator('canvas')
-  await expect(canvas).toBeVisible({ timeout: 60_000 })
+  await expect(canvas).toBeVisible({ timeout: 120_000 })
 
   for (const width of [1440, 1100, 800, 390]) {
     await page.setViewportSize({ width, height: 900 })

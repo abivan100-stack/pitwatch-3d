@@ -54,12 +54,21 @@ export function findingFromHash(hash: string): string | null {
 
 export const isMonitorHash = (hash: string): boolean => pathOf(hash) === MONITOR_HREF
 
-export const monitorHash = (id: string | null): string =>
-  id === null ? MONITOR_HREF : `${MONITOR_HREF}?finding=${encodeURIComponent(id)}`
+/** The map hash for one finding, keeping any other query parameters already in `hash`. */
+export const monitorHash = (id: string | null, hash = window.location.hash): string => {
+  const start = hash.indexOf('?')
+  const params = new URLSearchParams(
+    start < 0 ? '' : hash.slice(start + 1).replace(/\?finding=/g, '&finding='),
+  )
+  params.delete('finding')
+  if (id !== null) params.set('finding', id)
+  const query = params.toString()
+  return query ? `${MONITOR_HREF}?${query}` : MONITOR_HREF
+}
 
 /** A link that opens the 3D map on one finding, for sharing. */
 export const findingLink = (id: string): string =>
-  `${window.location.origin}${window.location.pathname}${window.location.search}${monitorHash(id)}`
+  `${window.location.origin}${window.location.pathname}${window.location.search}${monitorHash(id, '')}`
 
 const subscribe = (onChange: () => void) => {
   window.addEventListener('hashchange', onChange)

@@ -312,7 +312,6 @@ export function SitePlan({
                   <g
                     role="button"
                     tabIndex={0}
-                    aria-pressed={selectedFinding === finding.id}
                     aria-label={`${finding.id}, ${RULE_NAMES[finding.ruleId]}, ${finding.status}, ${finding.severity} severity. Show on the map`}
                     className={`plan-pin tone-${tone}`}
                     data-finding={finding.id}

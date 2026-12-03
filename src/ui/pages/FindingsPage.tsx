@@ -231,7 +231,7 @@ function FindingRow({ f }: { f: ComplianceFinding }) {
   const tone = toneOf(f)
   const Glyph = GLYPH[tone]
   const selected = useAppStore((s) => s.selectedFinding === f.id)
-  const [copied, setCopied] = useState(false)
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle')
   const current = useTerrain((s) => s.surveys.current)
   const baseline = useTerrain((s) => s.surveys.baseline)
   const limits = useTerrain((s) => s.limits)
@@ -246,11 +246,11 @@ function FindingRow({ f }: { f: ComplianceFinding }) {
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(findingLink(f.id))
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2500)
+      setCopyState('copied')
     } catch {
-      // Clipboard access can be refused; the address bar link works after Show on map.
+      setCopyState('failed')
     }
+    window.setTimeout(() => setCopyState('idle'), 2500)
   }
 
   return (
@@ -287,8 +287,21 @@ function FindingRow({ f }: { f: ComplianceFinding }) {
         <button type="button" className="btn" onClick={() => navigateToFinding(f.id)}>
           Show on map
         </button>
-        <button type="button" className="frow-copy no-print" onClick={() => void copyLink()}>
-          {copied ? 'Link copied' : 'Copy link'}
+        <button
+          type="button"
+          className="frow-copy no-print"
+          onClick={() => void copyLink()}
+          title={
+            copyState === 'failed'
+              ? 'Clipboard access was refused; after Show on map the address bar link works.'
+              : undefined
+          }
+        >
+          {copyState === 'copied'
+            ? 'Link copied'
+            : copyState === 'failed'
+              ? 'Copy failed'
+              : 'Copy link'}
         </button>
       </div>
       {current && baseline && limits && (

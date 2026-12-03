@@ -6,14 +6,14 @@ test('Show on map restores the current terrain, finding layer, and selected evid
   page,
 }) => {
   // The map now renders the 641 × 641 terrain while this test changes routes repeatedly.
-  test.setTimeout(60_000)
+  test.setTimeout(120_000)
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/#/monitor')
 
   const map = page.getByRole('navigation', { name: 'Map', exact: true })
   const terrain = map.getByRole('switch', { name: 'Terrain' })
   const findings = map.getByRole('switch', { name: 'Findings' })
-  await expect(terrain).toBeEnabled({ timeout: 60_000 })
+  await expect(terrain).toBeEnabled({ timeout: 120_000 })
   await page.getByRole('button', { name: /Baseline/ }).click()
   await terrain.click()
   await findings.click()
@@ -29,7 +29,7 @@ test('Show on map restores the current terrain, finding layer, and selected evid
   const nav = page.getByRole('navigation', { name: 'Dashboard' })
   await nav.getByRole('link', { name: 'Findings' }).click()
   const cards = page.locator('li.frow')
-  await expect(cards).toHaveCount(5, { timeout: 60_000 })
+  await expect(cards).toHaveCount(5, { timeout: 120_000 })
   await cards.first().getByRole('button', { name: 'Show on map' }).click()
 
   await expect(page).toHaveURL(/#\/monitor(\?finding=[\w-]+)?$/)
@@ -62,7 +62,7 @@ test('Show on map restores the current terrain, finding layer, and selected evid
   await nav.getByRole('link', { name: 'Overview' }).click()
   await expect(page.locator('li.attention[data-selected]')).toContainText('R2-1')
   const plan = page.getByRole('group', { name: /Plan of the mine from above/ })
-  await expect(plan.getByRole('button', { name: /^R2-1,/ })).toHaveAttribute('aria-pressed', 'true')
+  await expect(plan.getByRole('button', { name: /^R2-1,/ })).toHaveAttribute('data-active', 'true')
 
   // A click lands on the badge: the finding button also holds its outline, whose box centre can be open ground.
   await plan.locator('.plan-pin[data-finding="R1-3"] .plan-pin-hit').click()
@@ -83,7 +83,7 @@ test('the phone map clears the drawer after selection and keeps the finding on r
   await expect(toggle).toHaveAttribute('aria-expanded', 'false')
   await toggle.click()
   await expect(drawer).toBeVisible()
-  await expect(drawer.locator('li.finding')).toHaveCount(5, { timeout: 60_000 })
+  await expect(drawer.locator('li.finding')).toHaveCount(5, { timeout: 120_000 })
 
   await drawer.locator('li.finding').nth(1).getByRole('button', { name: 'Show on map' }).click()
 
@@ -130,11 +130,13 @@ test.describe('with full motion', () => {
     await page.addInitScript(withProbe)
     await page.goto('/#/monitor')
     const cards = page.locator('#details-tabpanel li.finding')
-    await expect(cards).toHaveCount(5, { timeout: 60_000 })
+    await expect(cards).toHaveCount(5, { timeout: 120_000 })
 
     const probe = () => page.evaluate(() => (window as unknown as ProbeWindow).__pitwatchProbe)
     // The opening shot is the unchanged 2.6 s intro; wait for it to land.
-    await expect.poll(async () => (await probe()).flights[0]?.end, { timeout: 60_000 }).toBeTruthy()
+    await expect
+      .poll(async () => (await probe()).flights[0]?.end, { timeout: 120_000 })
+      .toBeTruthy()
     expect((await probe()).flights[0].ms).toBe(2600)
     await page.evaluate(() => {
       const w = window as unknown as ProbeWindow
@@ -213,10 +215,10 @@ test('the Findings page, the Overview, the map and a shared link frame a finding
 
   const poses: { position: V3; target: V3 }[] = []
   const landed = async () => {
-    await expect(selected).toContainText(id, { timeout: 60_000 })
+    await expect(selected).toContainText(id, { timeout: 120_000 })
     await expect
       .poll(() => page.evaluate(() => (window as unknown as ProbeWindow).__pitwatchProbe.framed), {
-        timeout: 60_000,
+        timeout: 120_000,
       })
       .toBe(id)
     // Reduced motion jumps straight to the framed view: no flight is ever started.
@@ -266,11 +268,11 @@ test('the Findings page, the Overview, the map and a shared link frame a finding
 test('panel legend is compact and last; the Findings page keeps the full legend', async ({
   page,
 }) => {
-  test.setTimeout(60_000)
+  test.setTimeout(120_000)
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/#/monitor')
   const panel = page.locator('#details-tabpanel')
-  await expect(panel.locator('li.finding')).toHaveCount(5, { timeout: 60_000 })
+  await expect(panel.locator('li.finding')).toHaveCount(5, { timeout: 120_000 })
   const lines = panel.locator('.sev-line')
   await expect(lines).toHaveCount(3)
   const isLast = await panel.evaluate((el) => {

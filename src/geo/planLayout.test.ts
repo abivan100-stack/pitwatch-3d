@@ -12,7 +12,7 @@ import {
   type Box,
 } from './planLayout'
 
-// A 2,048 m square plan like the shipped one, drawn 512 px wide: 4 m per CSS pixel.
+// A 2,048 m square plan, drawn 512 px wide: 4 m per CSS pixel.
 const grid: GridSpec = { cols: 512, rows: 512, cellSize: 4, originXY: { x: 2, y: 2 } }
 const WIDTH_PX = 512
 

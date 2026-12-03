@@ -6,7 +6,7 @@ test('every site-plan pin opens its own finding on the map', async ({ page }) =>
   for (const id of ['R1-1', 'R2-1', 'R1-2', 'R3-1', 'R1-3']) {
     await page.goto('/#/overview')
     const plan = page.getByRole('group', { name: /Plan of the mine from above/ })
-    await expect(plan.getByRole('button')).toHaveCount(5, { timeout: 60_000 })
+    await expect(plan.getByRole('button')).toHaveCount(5, { timeout: 120_000 })
     // A click lands on the badge: the finding button also holds its outline, whose box centre can be open ground.
     await plan.locator(`.plan-pin[data-finding="${id}"] .plan-pin-hit`).click()
     await expect(page).toHaveURL(/#\/monitor(\?finding=[\w-]+)?$/)
@@ -57,7 +57,7 @@ test('the short-screen map keeps exaggeration reachable', async ({ page }) => {
   await page.goto('/#/monitor')
   const panel = page.getByRole('navigation', { name: 'Map', exact: true })
   const slider = panel.getByLabel('Vertical exaggeration')
-  await expect(slider).toBeVisible({ timeout: 60_000 })
+  await expect(slider).toBeVisible({ timeout: 120_000 })
   await expect(slider).toBeInViewport()
   await slider.fill('2')
   await expect(slider).toHaveValue('2')

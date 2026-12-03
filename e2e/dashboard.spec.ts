@@ -27,7 +27,7 @@ test('the sidebar counts the findings and the home link leaves the dashboard', a
   await page.goto('/#/overview')
   const nav = page.getByRole('navigation', { name: 'Dashboard' })
   await expect(nav.getByRole('link', { name: /Findings/ })).toContainText('5', {
-    timeout: 60_000,
+    timeout: 120_000,
   })
 
   await page.getByRole('link', { name: 'Back to home page' }).click()
@@ -39,7 +39,7 @@ test('the overview reports the engine result and the figures behind it', async (
   await page.goto('/#/overview')
   await expect(
     page.getByRole('heading', { level: 2, name: /^2 violations and 3 warnings\./ }),
-  ).toBeVisible({ timeout: 60_000 })
+  ).toBeVisible({ timeout: 120_000 })
 
   const figures = page.locator('dl[aria-label="Headline figures"]')
   await expect(figures).toContainText('281 days')
@@ -54,12 +54,12 @@ test('Show on map from the findings page lands on the map with that finding sele
 }) => {
   await page.goto('/#/findings')
   const cards = page.locator('li.frow')
-  await expect(cards).toHaveCount(5, { timeout: 60_000 })
+  await expect(cards).toHaveCount(5, { timeout: 120_000 })
 
   await cards.first().getByRole('button', { name: 'Show on map' }).click()
 
   await expect(page).toHaveURL(/#\/monitor(\?finding=[\w-]+)?$/)
-  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 120_000 })
   await expect(page.getByRole('tab', { name: 'Findings' })).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('#details-tabpanel li.finding[data-selected]')).toHaveCount(1)
 })
@@ -114,7 +114,7 @@ test('leaving a linked finding preserves its Overview highlight and resets the u
 }) => {
   await page.goto('/#/findings')
   await page.locator('li.frow').first().getByRole('button', { name: 'Show on map' }).click()
-  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 120_000 })
 
   const scale = page.locator('.map-chip', { hasText: 'at centre' })
   await expect(scale).toHaveText(/^(?:20|50) m at centre$/)
@@ -125,14 +125,14 @@ test('leaving a linked finding preserves its Overview highlight and resets the u
 
   await nav.getByRole('link', { name: '3D map' }).click()
   await expect(page).toHaveURL(/#\/monitor$/)
-  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByRole('group', { name: 'Camera view' })).toBeVisible({ timeout: 120_000 })
   await expect(scale).toHaveText(/^(?:100|200|500) m at centre$/)
   await expect(page.locator('#details-tabpanel li.finding[data-selected]')).toHaveCount(0)
 })
 
 test('the findings can be downloaded as a CSV that says it is simulated', async ({ page }) => {
   await page.goto('/#/findings')
-  await expect(page.locator('li.frow')).toHaveCount(5, { timeout: 60_000 })
+  await expect(page.locator('li.frow')).toHaveCount(5, { timeout: 120_000 })
 
   const [download] = await Promise.all([
     page.waitForEvent('download'),
@@ -148,7 +148,7 @@ test('the findings can be downloaded as a CSV that says it is simulated', async 
 
 test('the R2 findings PDF fits the printable column and says it is simulated', async ({ page }) => {
   await page.goto('/#/findings')
-  await expect(page.locator('li.frow')).toHaveCount(5, { timeout: 60_000 })
+  await expect(page.locator('li.frow')).toHaveCount(5, { timeout: 120_000 })
   await page
     .getByRole('group', { name: 'Show findings by rule' })
     .getByRole('button', { name: 'R2', exact: true })

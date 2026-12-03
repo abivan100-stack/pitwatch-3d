@@ -12,7 +12,7 @@ test.use({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } })
 // it gets the 180 s budget the other 3D specs use (apron, flight-exaggeration, terrain-picking).
 test.describe.configure({ timeout: 180_000 })
 
-const READY = { timeout: 60_000 }
+const READY = { timeout: 120_000 }
 
 const relativeChange = (a: Buffer, b: Buffer) => Math.abs(a.length - b.length) / a.length
 

@@ -1,4 +1,5 @@
 import { APRON_PHOTO_REACH_M, type ApronGrid } from '../data/apron'
+import { PLATEAU_RL } from '../data/fixtures/scenario'
 import type { GridSpec, Vec2 } from '../domain/types'
 import { extent } from '../geo/grid'
 import { APRON, hexToRgb, rampAt, srgbToLinear } from './palette'
@@ -208,7 +209,7 @@ export function buildApronArrays(a: ApronGrid, heights: Float32Array) {
       positions[i * 3] = g.originXY.x + col * g.cellSize - c.x
       positions[i * 3 + 1] = rl - BASE_RL
       positions[i * 3 + 2] = -(g.originXY.y + row * g.cellSize - c.y)
-      const t = Math.min(1, Math.max(0, (rl - 410) / 50))
+      const t = Math.min(1, Math.max(0, (rl - (PLATEAU_RL - 12)) / 50))
       for (let k = 0; k < 3; k++) colors[i * 3 + k] = srgbToLinear(low[k] + (high[k] - low[k]) * t)
     }
   }

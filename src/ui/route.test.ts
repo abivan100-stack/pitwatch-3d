@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { HOME_HREF, ROUTE_HREF, findingFromHash, plannedHash } from './route'
+import { HOME_HREF, ROUTE_HREF, findingFromHash, monitorHash, plannedHash } from './route'
 
 describe('plannedHash', () => {
   it('leaves the addresses that name a screen alone', () => {
@@ -40,5 +40,15 @@ describe('shared finding links', () => {
   it('leaves a map hash with a query alone, and still rewrites a typo', () => {
     expect(plannedHash('#/monitor?finding=R2-1')).toBeNull()
     expect(plannedHash('#/typo?finding=R2-1')).toBe(HOME_HREF)
+  })
+})
+
+describe('monitorHash', () => {
+  it('keeps unknown parameters while setting or clearing the finding', () => {
+    expect(monitorHash('R1-1', '#/monitor?ref=x')).toBe('#/monitor?ref=x&finding=R1-1')
+    expect(monitorHash('R2-1', '#/monitor?ref=x&finding=R1-1')).toBe('#/monitor?ref=x&finding=R2-1')
+    expect(monitorHash(null, '#/monitor?ref=x&finding=R1-1')).toBe('#/monitor?ref=x')
+    expect(monitorHash(null, '#/monitor?finding=R1-1')).toBe('#/monitor')
+    expect(monitorHash('R1-1', '')).toBe('#/monitor?finding=R1-1')
   })
 })

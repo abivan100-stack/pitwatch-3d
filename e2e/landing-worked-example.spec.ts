@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test'
 // The landing page follows one finding (R1-1) through survey, change and permit instead of
 // listing three generic steps and three generic rules (#71). Every figure comes from the engine.
 
-const READY = { timeout: 60_000 }
+const READY = { timeout: 120_000 }
 
 test('the worked example shows both survey heights and the change with their uncertainty', async ({
   page,

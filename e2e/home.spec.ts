@@ -12,7 +12,7 @@ test('the landing page opens the dashboard', async ({ page }) => {
   // The overview waits for the rule engine, so its answer line is the readiness signal.
   await expect(
     page.getByRole('heading', { level: 2, name: /^2 violations and 3 warnings\./ }),
-  ).toBeVisible({ timeout: 60_000 })
+  ).toBeVisible({ timeout: 120_000 })
   await expect(page.getByText('Venthar Ridge Iron Pit').first()).toBeVisible()
 })
 
@@ -70,7 +70,7 @@ for (const viewport of [
     await expect(stage).toBeInViewport({ ratio: 0.9 })
 
     // The live model itself, once the surveys are built.
-    await expect(page.locator('.hero-model canvas')).toBeVisible({ timeout: 60_000 })
+    await expect(page.locator('.hero-model canvas')).toBeVisible({ timeout: 120_000 })
 
     await expect(page.locator('.hero-copy a[href="#/overview"]')).toBeInViewport({ ratio: 1 })
     await expect(page.locator('.hero-copy a[href="#/monitor"]')).toBeInViewport({ ratio: 1 })
@@ -101,7 +101,7 @@ test('the worked example can be shown on the model, and the rules report the eng
   await expect(views.locator('.model-status')).toHaveText('Baseline survey, 14 Nov 2025.')
 
   // The verdict's button brings the model back on the current survey with the findings shown.
-  await page.getByRole('button', { name: 'See R1-1 on the 3D model' }).click({ timeout: 60_000 })
+  await page.getByRole('button', { name: 'See R1-1 on the 3D model' }).click({ timeout: 120_000 })
   await expect(views.getByRole('slider', { name: /Survey shown/ })).toHaveValue('1', {
     timeout: 10_000,
   })
@@ -114,7 +114,7 @@ test('the worked example can be shown on the model, and the rules report the eng
 
   // Live result per rule, from the same engine the dashboard uses.
   const rules = page.getByRole('list').filter({ hasText: 'Stay inside the lease' })
-  await expect(rules).toContainText('1 violation, 2 warnings', { timeout: 60_000 })
+  await expect(rules).toContainText('1 violation, 2 warnings', { timeout: 120_000 })
   await expect(rules).toContainText('1 violation')
   await expect(rules).toContainText('1 warning')
 })

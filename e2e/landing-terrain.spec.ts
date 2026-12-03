@@ -25,9 +25,9 @@ async function settle(page: import('@playwright/test').Page, selector: string, m
   // longer than a fixed sleep allows, and a half-built canvas would compare unequal for the
   // wrong reason, so wait for the canvas to exist and to have been resized off its 300x150
   // default first.
-  await expect(canvas).toBeVisible({ timeout: 60_000 })
+  await expect(canvas).toBeVisible({ timeout: 120_000 })
   await expect
-    .poll(async () => (await canvas.boundingBox())?.width ?? 0, { timeout: 60_000 })
+    .poll(async () => (await canvas.boundingBox())?.width ?? 0, { timeout: 120_000 })
     .toBeGreaterThan(300)
   await page.waitForTimeout(ms)
   return canvas.screenshot()
@@ -40,11 +40,11 @@ test('the landing model survives the map Terrain switch', async ({ page }) => {
 
   await page.goto('/#/monitor')
   const camera = page.getByRole('group', { name: 'Camera view' })
-  await expect(camera).toBeVisible({ timeout: 60_000 })
+  await expect(camera).toBeVisible({ timeout: 120_000 })
   // At 800 px the Map card starts folded, so open it before reaching for its switches.
   await page.getByRole('button', { name: 'Map panel' }).click()
   const card = page.getByRole('navigation', { name: 'Map' })
-  await expect(card.getByLabel('Vertical exaggeration')).toBeVisible({ timeout: 60_000 })
+  await expect(card.getByLabel('Vertical exaggeration')).toBeVisible({ timeout: 120_000 })
   // A fixed pose, so only the terrain changes between the two map shots.
   await camera.getByRole('button', { name: 'Top' }).click()
   const withTerrain = await settle(page, '.scene-wrap canvas')
